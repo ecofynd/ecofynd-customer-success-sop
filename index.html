@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecofynd Customer Success SOP v2.5</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #1A6B4A;
+    --brand-light: #E8F5EF;
+    --brand-mid: #2E9968;
+    --accent: #F5A623;
+    --accent-light: #FEF6E4;
+    --ink: #131B16;
+    --ink-2: #3D4F45;
+    --ink-3: #7A8F84;
+    --ink-4: #B8C9C0;
+    --surface: #FFFFFF;
+    --surface-2: #F4F8F6;
+    --surface-3: #EAF2ED;
+    --border: #D6E5DC;
+    --red: #D94040;
+    --red-light: #FEF0F0;
+    --blue: #2563EB;
+    --blue-light: #EFF4FF;
+    --amber: #D97706;
+    --amber-light: #FFFBEB;
+    --purple: #7C3AED;
+    --purple-light: #F5F3FF;
+    --teal: #0F766E;
+    --teal-light: #CCFBF1;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F0F5F2;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* ── Header ── */
+  .page-header {
+    background: var(--ink);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -40px;
+    width: 320px; height: 320px;
+    background: var(--brand-mid);
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 60px;
+    width: 200px; height: 200px;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+  .header-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 52px 40px 44px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand-mid);
+    margin-bottom: 14px;
+  }
+  .header-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px; height: 2px;
+    background: var(--brand-mid);
+    border-radius: 2px;
+  }
+  .header-title {
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .header-title span { color: var(--brand-mid); }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .header-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .pill.highlight {
+    background: var(--brand-mid);
+    color: white;
+    border-color: var(--brand-mid);
+  }
+  .pill.new {
+    background: var(--accent);
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+
+  /* ── Nav tabs ── */
+  .nav-tabs {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .nav-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-3);
+    padding: 14px 18px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active { color: var(--brand); border-bottom-color: var(--brand); }
+
+  /* ── Main ── */
+  .main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 36px 40px 0;
+  }
+
+  /* ── Tab panels ── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── Quick ref ── */
+  .quick-ref {
+    background: var(--ink);
+    border-radius: var(--radius);
+    padding: 0;
+    margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .qr-item {
+    text-align: center;
+    padding: 18px 12px;
+    border-right: 1px solid rgba(255,255,255,0.07);
+  }
+  .qr-item:last-child { border-right: none; }
+  .qr-val {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--brand-mid);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .qr-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 500;
+  }
+  .qr-divider { display: none; }
+
+  /* ── Scenario cards ── */
+  .scenario {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .scenario-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .scenario-header:hover { background: var(--surface-2); }
+  .scenario-num {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .scenario-meta { flex: 1; }
+  .scenario-title { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .scenario-desc { font-size: 12px; color: var(--ink-3); margin-top: 1px; }
+  .scenario-toggle {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--surface-3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--ink-3);
+    transition: transform 0.25s, background 0.15s;
+    flex-shrink: 0;
+  }
+  .scenario.open .scenario-toggle { transform: rotate(180deg); background: var(--brand-light); color: var(--brand); }
+  .scenario-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .scenario.open .scenario-body { display: block; }
+
+  /* ── Templates ── */
+  .templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .tpl-card {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .tpl-head {
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .tpl-head .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .tpl-body {
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    background: var(--surface);
+    font-family: 'DM Mono', monospace;
+  }
+  .tpl-card.email .tpl-head { background: var(--blue-light); color: var(--blue); }
+  .tpl-card.email .dot { background: var(--blue); }
+  .tpl-card.whatsapp .tpl-head { background: var(--brand-light); color: var(--brand); }
+  .tpl-card.whatsapp .dot { background: var(--brand); }
+  .tpl-card.call .tpl-head { background: var(--amber-light); color: var(--amber); }
+  .tpl-card.call .dot { background: var(--amber); }
+
+  /* ── Section labels ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 20px 0 12px;
+  }
+
+  /* ── Timeline ── */
+  .timeline { display: flex; flex-direction: column; }
+  .tl-row { display: flex; align-items: stretch; }
+  .tl-aside { width: 80px; min-width: 80px; padding-right: 16px; padding-top: 3px; text-align: right; }
+  .tl-badge {
+    font-size: 10px; font-weight: 600;
+    padding: 3px 8px; border-radius: 100px;
+    white-space: nowrap; display: inline-block;
+  }
+  .tl-connector { display: flex; flex-direction: column; align-items: center; width: 18px; min-width: 18px; }
+  .tl-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; border: 2px solid white; box-shadow: 0 0 0 2px currentColor; }
+  .tl-line { flex: 1; width: 2px; background: var(--border); margin: 4px 0; }
+  .tl-row:last-child .tl-line { display: none; }
+  .tl-content { flex: 1; padding: 0 0 18px 16px; }
+  .tl-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .tl-text { font-size: 13px; color: var(--ink-3); line-height: 1.6; }
+  .tl-msg {
+    margin-top: 6px; padding: 8px 12px;
+    background: var(--surface-2);
+    border-left: 2px solid var(--border);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 12.5px; font-style: italic; color: var(--ink-2); line-height: 1.6;
+  }
+
+  /* ── Checklist ── */
+  .checklist { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .cl-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+  .cl-box {
+    width: 17px; height: 17px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px; flex-shrink: 0; margin-top: 1px;
+    background: white; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .cl-box.checked { background: var(--brand); border-color: var(--brand); }
+  .cl-box.checked::after {
+    content: ''; display: block;
+    width: 9px; height: 6px;
+    border-left: 2px solid white; border-bottom: 2px solid white;
+    transform: rotate(-45deg) translateY(-1px);
+  }
+  .cl-item.done .cl-text { text-decoration: line-through; color: var(--ink-4); }
+
+  /* ── Two col ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .col-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; }
+
+  /* ── Info callout ── */
+  .callout {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .callout.tip { background: var(--brand-light); border-left: 3px solid var(--brand); color: var(--ink-2); }
+  .callout.warn { background: var(--amber-light); border-left: 3px solid var(--amber); color: var(--ink-2); }
+  .callout.info { background: var(--blue-light); border-left: 3px solid var(--blue); color: var(--ink-2); }
+  .callout-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── KPI panel ── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 8px; }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+  }
+  .kpi-val { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; margin-bottom: 4px; }
+  .kpi-name { font-size: 12px; color: var(--ink-3); font-weight: 500; margin-bottom: 2px; }
+  .kpi-bench { font-size: 11px; color: var(--ink-4); }
+  .kpi-card.green .kpi-val { color: var(--brand); }
+  .kpi-card.blue .kpi-val { color: var(--blue); }
+  .kpi-card.amber .kpi-val { color: var(--amber); }
+  .kpi-card.purple .kpi-val { color: var(--purple); }
+  .kpi-card.red .kpi-val { color: var(--red); }
+  .kpi-card.teal .kpi-val { color: var(--teal); }
+
+  /* ── Suggestion cards ── */
+  .suggestions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+  .sug-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+  }
+  .sug-icon { font-size: 20px; margin-bottom: 10px; }
+  .sug-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .sug-text { font-size: 13px; color: var(--ink-3); line-height: 1.6; }
+  .sug-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 100px;
+    margin-top: 10px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .tag-now { background: var(--red-light); color: var(--red); }
+  .tag-soon { background: var(--amber-light); color: var(--amber); }
+  .tag-later { background: var(--blue-light); color: var(--blue); }
+
+  /* ── Escalation matrix ── */
+  .matrix-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .matrix-table th {
+    text-align: left; padding: 10px 14px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ink-3);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .matrix-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--ink-2); vertical-align: top; }
+  .matrix-table tr:last-child td { border-bottom: none; }
+  .matrix-table tr:hover td { background: var(--surface-2); }
+  .priority { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 100px; }
+  .p1 { background: var(--red-light); color: var(--red); }
+  .p2 { background: var(--amber-light); color: var(--amber); }
+  .p3 { background: var(--brand-light); color: var(--brand); }
+
+  /* ── Scenario color accents ── */
+  .s1 .scenario-num { background: var(--blue-light); color: var(--blue); }
+  .s2 .scenario-num { background: var(--brand-light); color: var(--brand); }
+  .s3 .scenario-num { background: var(--amber-light); color: var(--amber); }
+  .s4 .scenario-num { background: var(--red-light); color: var(--red); }
+  .s5 .scenario-num { background: var(--purple-light); color: var(--purple); }
+  .s6 .scenario-num { background: var(--teal-light); color: var(--teal); }
+  .s1 .tl-dot { color: var(--blue); }
+  .s2 .tl-dot { color: var(--brand); }
+  .s3 .tl-dot { color: var(--amber); }
+  .s4 .tl-dot { color: var(--red); }
+  .s5 .tl-dot { color: var(--purple); }
+  .s6 .tl-dot { color: var(--teal); }
+  .s1 .tl-badge { background: var(--blue-light); color: var(--blue); }
+  .s2 .tl-badge { background: var(--brand-light); color: var(--brand); }
+  .s3 .tl-badge { background: var(--amber-light); color: var(--amber); }
+  .s4 .tl-badge { background: var(--red-light); color: var(--red); }
+  .s5 .tl-badge { background: var(--purple-light); color: var(--purple); }
+  .s6 .tl-badge { background: var(--teal-light); color: var(--teal); }
+
+  /* ── Footer ── */
+  .footer {
+    max-width: 920px; margin: 36px auto 0; padding: 20px 40px 0;
+    font-size: 11.5px; color: var(--ink-3);
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  .version-badge {
+    background: var(--brand-light); color: var(--brand);
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 100px; border: 1px solid var(--border);
+  }
+
+  /* ── KPI Glossary cards ── */
+  .kpi-glossary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
+  .kpi-gloss-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .kgi-top { padding: 16px 18px 14px; border-bottom: 1px solid var(--border); }
+  .kgi-acronym {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 3px;
+    font-family: 'DM Mono', monospace;
+  }
+  .kgi-full { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .kgi-target { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+  .kgi-bench { font-size: 11px; color: var(--ink-4); margin-top: 3px; }
+  .kgi-bot { padding: 12px 18px; background: var(--surface-2); }
+  .kgi-def { font-size: 12.5px; color: var(--ink-3); line-height: 1.65; margin-bottom: 8px; }
+  .kgi-formula {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    background: var(--surface-3); border: 1px solid var(--border);
+    padding: 5px 9px; border-radius: var(--radius-sm);
+    color: var(--ink-2); display: inline-block;
+  }
+  .kgi-c1 .kgi-acronym { color: var(--brand); } .kgi-c1 .kgi-target { color: var(--brand); }
+  .kgi-c2 .kgi-acronym { color: var(--blue); }  .kgi-c2 .kgi-target { color: var(--blue); }
+  .kgi-c3 .kgi-acronym { color: var(--amber); } .kgi-c3 .kgi-target { color: var(--amber); }
+  .kgi-c4 .kgi-acronym { color: var(--purple); }.kgi-c4 .kgi-target { color: var(--purple); }
+  .kgi-c5 .kgi-acronym { color: var(--red); }   .kgi-c5 .kgi-target { color: var(--red); }
+  .kgi-c6 .kgi-acronym { color: var(--teal); }  .kgi-c6 .kgi-target { color: var(--teal); }
+
+  /* ── WA Tracking cards ── */
+  .wa-track-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+  .wa-track-card {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; background: var(--surface); box-shadow: var(--shadow);
+  }
+  .wat-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .wat-icon {
+    width: 34px; height: 34px; border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .wat-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .wat-kpi { font-size: 10px; color: var(--ink-3); margin-top: 1px; }
+  .wat-tag {
+    margin-left: auto; font-size: 10px; font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px; border-radius: 100px;
+  }
+  .wat-body { padding: 14px 18px; }
+  .wat-desc { font-size: 13px; color: var(--ink-3); line-height: 1.6; margin-bottom: 12px; }
+  .wat-steps { display: flex; flex-direction: column; gap: 7px; }
+  .wat-step { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+  .wat-n {
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 600; font-family: 'DM Mono', monospace;
+  }
+  .wat-msg {
+    margin-top: 12px; padding: 10px 14px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-left: 3px solid var(--brand-mid);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 12.5px; font-family: 'DM Mono', monospace;
+    color: var(--ink-2); line-height: 1.65;
+  }
+  .wat-msg-lbl {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--ink-4); margin-bottom: 5px;
+  }
+
+  /* ── Tab section divider ── */
+  .tab-divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+  @media (max-width: 640px) {
+    .kpi-glossary-grid { grid-template-columns: 1fr; }
+    .wa-track-grid { grid-template-columns: 1fr; }
+    .quick-ref { grid-template-columns: repeat(3, 1fr); }
+    .quick-ref .qr-item:nth-child(4),
+    .quick-ref .qr-item:nth-child(5) { border-top: 1px solid rgba(255,255,255,0.07); }
+  }
+  @media print {
+    .scenario-body { display: block !important; }
+    .scenario-toggle, .nav-tabs { display: none; }
+    .tab-panel { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="header-inner">
+    <div class="header-eyebrow">Standard Operating Procedure</div>
+    <h1 class="header-title">Ecofynd <span>Customer Success</span></h1>
+    <p class="header-sub">Response guidelines, communication templates, KPIs & escalation flows — v2.5</p>
+    <div class="header-pills">
+      <span class="pill highlight">First response within 30 min</span>
+      <span class="pill">6 scenarios</span>
+      <span class="pill">Email · WhatsApp · Call</span>
+      <span class="pill new">+ KPI Glossary</span>
+      <span class="pill new">+ WA Tracking</span>
+    </div>
+  </div>
+</header>
+
+<!-- Nav tabs -->
+<nav class="nav-tabs">
+  <div class="nav-inner">
+    <div class="nav-tab active" onclick="switchTab('scenarios', this)">Scenarios</div>
+    <div class="nav-tab" onclick="switchTab('standards', this)">Standards & KPIs</div>
+    <div class="nav-tab" onclick="switchTab('kpi-glossary', this)">KPI Glossary & Tracking</div>
+    <div class="nav-tab" onclick="switchTab('escalation', this)">Escalation Matrix</div>
+    <div class="nav-tab" onclick="switchTab('suggestions', this)">Improvement Suggestions</div>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ══════════════════════════════════════════
+       TAB 1 — SCENARIOS
+  ══════════════════════════════════════════ -->
+  <div class="tab-panel active" id="tab-scenarios">
+
+    <div class="quick-ref">
+      <div class="qr-item"><div class="qr-val">30 min</div><div class="qr-label">First Response SLA</div></div>
+      <div class="qr-item"><div class="qr-val">3 hrs</div><div class="qr-label">Claim Update SLA</div></div>
+      <div class="qr-item"><div class="qr-val">24 hrs</div><div class="qr-label">Follow-up & Tracking</div></div>
+      <div class="qr-item"><div class="qr-val">11–11:30</div><div class="qr-label">Shiprocket Daily Check</div></div>
+      <div class="qr-item"><div class="qr-val">80%+</div><div class="qr-label">Target CSAT Score</div></div>
+    </div>
+
+    <!-- S1 -->
+    <div class="scenario s1 open" id="sc1">
+      <div class="scenario-header" onclick="toggleScenario('sc1')">
+        <div class="scenario-num">01</div>
+        <div class="scenario-meta">
+          <div class="scenario-title">New inbound — email, WhatsApp, or call</div>
+          <div class="scenario-desc">All first-contact communications across channels</div>
+        </div>
+        <div class="scenario-toggle">▼</div>
+      </div>
+      <div class="scenario-body">
+        <div class="callout info">
+          <div class="callout-icon">ℹ</div>
+          <div>Industry best practice: respond within 30 minutes. Top-performing ecommerce teams target 15–30 min. Every hour of delay reduces customer lifetime value.</div>
+        </div>
+        <div class="section-label">Response templates by channel</div>
+        <div class="templates-grid">
+          <div class="tpl-card email">
+            <div class="tpl-head"><span class="dot"></span> Email</div>
+            <div class="tpl-body">
+              Hi [Name],<br><br>
+              Thank you for reaching out to the Ecofynd Customer Success team.<br><br>
+              [Response — be specific, avoid generic replies]<br><br>
+              Warm regards,<br>
+              [Your name]<br>
+              Ecofynd Customer Success<br>
+              [Phone / WhatsApp number]
+            </div>
+          </div>
+          <div class="tpl-card whatsapp">
+            <div class="tpl-head"><span class="dot"></span> WhatsApp</div>
+            <div class="tpl-body">
+              Hi [Name], thank you for reaching out to the Ecofynd Customer Success team.<br><br>
+              [Response]<br><br>
+              Feel free to reply here if you need anything else.
+            </div>
+          </div>
+          <div class="tpl-card call">
+            <div class="tpl-head"><span class="dot"></span> Call — opening</div>
+            <div class="tpl-body">
+              "Thank you for calling Ecofynd. This is [Name] — how may I assist you today?"<br><br>
+              → Listen actively, take notes, summarise back before resolving.<br><br>
+              → After call: send WhatsApp or email summary of what was agreed.
+            </div>
+          </div>
+        </div>
+        <div class="callout tip">
+          <div class="callout-icon">✓</div>
+          <div><strong>Best practice:</strong> Always send a post-call summary via WhatsApp. This creates a paper trail, reduces repeat contacts, and improves customer confidence.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="scenario s2" id="sc2">
+      <div class="scenario-header" onclick="toggleScenario('sc2')">
+        <div class="scenario-num">02</div>
+        <div class="scenario-meta">
+          <div class="scenario-title">Shiprocket — undelivered order follow-up</div>
+          <div class="scenario-desc">Daily proactive check at 11:00–11:30 AM</div>
+        </div>
+        <div class="scenario-toggle">▼</div>
+      </div>
+      <div class="scenario-body">
+        <div class="callout warn">
+          <div class="callout-icon">!</div>
+          <div><strong>Proactive outreach matters:</strong> Reaching the customer before they complain increases CSAT by 20–35%. Never wait for the customer to follow up on a late delivery.</div>
+        </div>
+        <div class="section-label">Daily checklist — every day at 11:00–11:30 AM</div>
+        <div class="checklist">
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Pull all orders from Shiprocket with status: undelivered, failed, RTO initiated, or any non-delivered status</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Filter for orders where Estimated Delivery Date (EDD) was yesterday or earlier</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Call each affected customer using the script below — do not just send a WhatsApp first</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">If delivery partner did NOT reach out → ask customer to confirm via WhatsApp, then raise a Shiprocket case</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Log all cases in Concile with status, action taken, and next follow-up date</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">For RTO cases: notify customer and offer rescheduled delivery or refund options within 2 hrs</div></div>
+        </div>
+        <div class="section-label">Call script</div>
+        <div class="tpl-card call">
+          <div class="tpl-head"><span class="dot"></span> Outbound proactive call</div>
+          <div class="tpl-body">
+            "Hi, this is [Name] from Ecofynd Customer Success. We noticed your order #[Order No] for [Product Name] hasn't been delivered yet and wanted to check in.<br><br>
+            Did our delivery partner reach out to you?"<br><br>
+            If NO → "We're sorry about that. Could you send us a quick WhatsApp confirming no delivery attempt was made? We'll raise a priority case right away and keep you updated."<br><br>
+            If YES but failed → "We understand. We're raising a re-attempt request and will follow up within [X] hours."
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="scenario s3" id="sc3">
+      <div class="scenario-header" onclick="toggleScenario('sc3')">
+        <div class="scenario-num">03</div>
+        <div class="scenario-meta">
+          <div class="scenario-title">Missing part or broken item claim</div>
+          <div class="scenario-desc">Collect proof → verify → escalate to warehouse → 4-step communication</div>
+        </div>
+        <div class="scenario-toggle">▼</div>
+      </div>
+      <div class="scenario-body">
+        <div class="two-col">
+          <div class="col-card">
+            <div class="section-label" style="margin-top:0">Collect from customer</div>
+            <div class="checklist">
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Order ID</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Invoice image via WhatsApp</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Photo or video proof of broken / missing part</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Unboxing video (if available — strongly encourage this)</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Any additional supporting details</div></div>
+            </div>
+          </div>
+          <div class="col-card">
+            <div class="section-label" style="margin-top:0">Internal action</div>
+            <div class="checklist">
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Verify claim matches proof provided</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Cross-check with warehouse packing records if possible</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Escalate to Warehouse team with order + proof</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Get dispatch confirmation before informing customer</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Log case in Concile with all details and media</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="callout tip">
+          <div class="callout-icon">✓</div>
+          <div><strong>Encourage unboxing videos:</strong> Ask customers to record an unboxing video for all future orders. This protects both parties and cuts fraudulent claims significantly.</div>
+        </div>
+        <div class="section-label">Communication timeline</div>
+        <div class="timeline">
+          <div class="tl-row">
+            <div class="tl-aside"><span class="tl-badge">0–30 min</span></div>
+            <div class="tl-connector"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-content">
+              <div class="tl-title">Acknowledge</div>
+              <div class="tl-msg">"Hi [Name], we've received your complaint regarding Order #[ID]. Our team is reviewing it and will update you within 3 hours."</div>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-aside"><span class="tl-badge">3 hrs</span></div>
+            <div class="tl-connector"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-content">
+              <div class="tl-title">Claim confirmation</div>
+              <div class="tl-msg">"Great news! Your claim for Order #[ID] has been approved. Our warehouse team is preparing the [replacement/missing part] for dispatch."</div>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-aside"><span class="tl-badge">24 hrs</span></div>
+            <div class="tl-connector"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-content">
+              <div class="tl-title">Tracking follow-up</div>
+              <div class="tl-msg">"Thank you for your patience. Your replacement has been dispatched. Tracking: [link]. Expected delivery: [date]."</div>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-aside"><span class="tl-badge">Delivered</span></div>
+            <div class="tl-connector"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-content">
+              <div class="tl-title">Feedback request</div>
+              <div class="tl-msg">"Hi [Name], we hope your replacement arrived safely! We'd love to hear how we handled your case. Could you rate your experience? [Link]"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="scenario s4" id="sc4">
+      <div class="scenario-header" onclick="toggleScenario('sc4')">
+        <div class="scenario-num">04</div>
+        <div class="scenario-meta">
+          <div class="scenario-title">Partial refund or complex case</div>
+          <div class="scenario-desc">Single agent ownership from start to resolution</div>
+        </div>
+        <div class="scenario-toggle">▼</div>
+      </div>
+      <div class="scenario-body">
+        <div class="callout warn">
+          <div class="callout-icon">!</div>
+          <div><strong>Case ownership rule:</strong> The agent who picks up a complex case owns it until fully resolved. No handoffs without a full written brief to the new owner.</div>
+        </div>
+        <div class="section-label" style="margin-top:16px">Internal checklist</div>
+        <div class="checklist">
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Gather full details: Order ID, issue description, customer's expected resolution</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Check order history and previous support interactions in Concile</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Escalate to relevant department (Warehouse / Finance / Logistics) with complete context</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Set a reminder for the 3-hour and 24-hour follow-ups</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Document resolution and root cause in Concile once closed</div></div>
+        </div>
+        <div class="section-label">Communication timeline</div>
+        <div class="timeline">
+          <div class="tl-row">
+            <div class="tl-aside"><span class="tl-badge">0–30 min</span></div>
+            <div class="tl-connector"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-content">
+              <div class="tl-title">Acknowledge</div>
+              <div class="tl-msg">"Hi [Name], thank you for reaching out. We've received your query about Order #[ID] and have escalated it to the concerned team. We'll update you within 3 hours."</div>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-aside"><span class="tl-badge">3 hrs</span></div>
+            <div class="tl-connector"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-content">
+              <div class="tl-title">Status update</div>
+              <div class="tl-msg">"Hi [Name], your query is with our team and we're actively working on it. We'll have a resolution for you by [time/date]."</div>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-aside"><span class="tl-badge">24 hrs</span></div>
+            <div class="tl-connector"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-content">
+              <div class="tl-title">Follow-up</div>
+              <div class="tl-msg">"Thank you for your patience. Here's the latest status: [specific update]. We expect to resolve this by [date]."</div>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-aside"><span class="tl-badge">Resolved</span></div>
+            <div class="tl-connector"><div class="tl-dot"></div><div class="tl-line"></div></div>
+            <div class="tl-content">
+              <div class="tl-title">Closure + feedback</div>
+              <div class="tl-msg">"Hi [Name], your case has been resolved — [refund processed / delivery confirmed / etc.]. We're sorry for the inconvenience and would love your feedback: [link]"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5 — NEW: WISMO -->
+    <div class="scenario s5" id="sc5">
+      <div class="scenario-header" onclick="toggleScenario('sc5')">
+        <div class="scenario-num">05</div>
+        <div class="scenario-meta">
+          <div class="scenario-title">WISMO — "Where is my order?" queries</div>
+          <div class="scenario-desc">Most common ecommerce support type — handle with speed and clarity</div>
+        </div>
+        <div class="scenario-toggle">▼</div>
+      </div>
+      <div class="scenario-body">
+        <div class="callout info">
+          <div class="callout-icon">ℹ</div>
+          <div><strong>Industry insight:</strong> WISMO (Where Is My Order) queries make up 35–50% of all ecommerce support tickets. Fast, clear answers here drive the highest CSAT gains.</div>
+        </div>
+        <div class="section-label">Resolution flow</div>
+        <div class="checklist">
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Get Order ID from customer</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Check real-time status on Shiprocket / courier dashboard</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Share tracking link + current status + expected delivery date</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">If delayed beyond EDD → escalate to Scenario 2 (Shiprocket follow-up)</div></div>
+        </div>
+        <div class="templates-grid" style="margin-top:16px">
+          <div class="tpl-card whatsapp">
+            <div class="tpl-head"><span class="dot"></span> WhatsApp / Email reply</div>
+            <div class="tpl-body">
+              Hi [Name], your order #[ID] is currently [in transit / out for delivery / etc.].<br><br>
+              Track it here: [tracking link]<br>
+              Expected delivery: [date]<br><br>
+              Let us know if you have any other questions!
+            </div>
+          </div>
+        </div>
+        <div class="callout tip">
+          <div class="callout-icon">✓</div>
+          <div><strong>Future improvement:</strong> Consider setting up automated order status updates via WhatsApp at key milestones (dispatched, out for delivery, delivered). This reduces WISMO queries by up to 40%.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S6 — NEW: Cancellation -->
+    <div class="scenario s6" id="sc6">
+      <div class="scenario-header" onclick="toggleScenario('sc6')">
+        <div class="scenario-num">06</div>
+        <div class="scenario-meta">
+          <div class="scenario-title">Order cancellation request</div>
+          <div class="scenario-desc">Pre-dispatch vs post-dispatch cancellation flows</div>
+        </div>
+        <div class="scenario-toggle">▼</div>
+      </div>
+      <div class="scenario-body">
+        <div class="two-col">
+          <div class="col-card">
+            <div class="section-label" style="margin-top:0">Pre-dispatch (order not shipped)</div>
+            <div class="checklist">
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Verify order has not been dispatched in Shiprocket</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Cancel order and initiate refund immediately</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Inform customer of refund timeline (typically 5–7 working days)</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Log in Concile</div></div>
+            </div>
+          </div>
+          <div class="col-card">
+            <div class="section-label" style="margin-top:0">Post-dispatch (already shipped)</div>
+            <div class="checklist">
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Inform customer that the order is already in transit</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Ask them to reject delivery at the door</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Once RTO confirmed, initiate refund within 24 hrs</div></div>
+              <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Follow up on refund confirmation and log in Concile</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="templates-grid" style="margin-top:16px">
+          <div class="tpl-card whatsapp">
+            <div class="tpl-head"><span class="dot"></span> Pre-dispatch reply</div>
+            <div class="tpl-body">
+              Hi [Name], we've successfully cancelled your order #[ID].<br><br>
+              Your refund of ₹[amount] will be processed within 5–7 working days to your original payment method.<br><br>
+              Sorry to see you go — is there anything we could have done better?
+            </div>
+          </div>
+          <div class="tpl-card call">
+            <div class="tpl-head"><span class="dot"></span> Post-dispatch reply</div>
+            <div class="tpl-body">
+              Hi [Name], your order #[ID] is already on its way. Please reject it at the door when the delivery partner arrives.<br><br>
+              Once it's returned to us, we'll process your refund within 24 hours of receipt. We'll keep you posted!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end tab-scenarios -->
+
+
+  <!-- ══════════════════════════════════════════
+       TAB 2 — STANDARDS & KPIs
+  ══════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-standards">
+
+    <div style="margin-bottom:24px">
+      <div style="font-size:18px;font-weight:600;margin-bottom:6px">Team standards & KPIs to track</div>
+      <div style="font-size:13px;color:var(--ink-3)">Set these as your benchmarks. Review weekly as a team. Industry figures sourced from ecommerce CX data 2025–26.</div>
+    </div>
+
+    <div class="section-label">Target KPIs — measure these every week</div>
+    <div class="kpi-grid">
+      <div class="kpi-card green">
+        <div class="kpi-val">30 min</div>
+        <div class="kpi-name">First Response Time (FRT)</div>
+        <div class="kpi-bench">Industry avg: 4–6 hrs · Best-in-class: 15–30 min</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-val">80%+</div>
+        <div class="kpi-name">CSAT Score</div>
+        <div class="kpi-bench">Ecommerce avg: 77% · Best-in-class: 85%+</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-val">75%+</div>
+        <div class="kpi-name">First Contact Resolution (FCR)</div>
+        <div class="kpi-bench">Industry avg: 68% · Best-in-class: 80%+</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-val">50+</div>
+        <div class="kpi-name">Net Promoter Score (NPS)</div>
+        <div class="kpi-bench">Ecommerce avg: 41 · Leaders: 55+</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-val">&lt; 5%</div>
+        <div class="kpi-name">Repeat Contact Rate</div>
+        <div class="kpi-bench">Cases reopened within 7 days</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-val">3 hrs</div>
+        <div class="kpi-name">Claim Update SLA</div>
+        <div class="kpi-bench">Internal target for broken/missing items</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:28px">Communication standards</div>
+    <div class="scenario" style="margin-bottom:16px">
+      <div class="scenario-body" style="display:block;padding:20px 24px">
+        <div class="checklist">
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text"><strong>Tone:</strong> Always warm, empathetic, and solution-focused. Never defensive or dismissive.</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text"><strong>Personalisation:</strong> Always use the customer's first name. Reference their specific order/product in every message.</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text"><strong>Clarity:</strong> Give one clear next step in every message. Never leave a customer guessing what happens next.</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text"><strong>Ownership:</strong> Never tell a customer "that's not my department." Own the query and coordinate internally.</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text"><strong>Response time:</strong> Always respond within the SLA. If you need more time, send an acknowledgement anyway.</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text"><strong>Post-call summary:</strong> Send a brief WhatsApp/email recap after every phone call with what was agreed.</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text"><strong>Concile logging:</strong> Every interaction — regardless of channel — must be logged before closing the day.</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text"><strong>Feedback collection:</strong> Always send a feedback request after case closure. Aim for 30%+ response rate.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Weekly team review checklist</div>
+    <div class="scenario" style="margin-bottom:16px">
+      <div class="scenario-header" onclick="toggleScenario('weekly-review')" style="background:var(--surface-2)">
+        <div class="scenario-num" style="background:var(--brand-light);color:var(--brand)">★</div>
+        <div class="scenario-meta">
+          <div class="scenario-title">Run every Monday — 15 min team check-in</div>
+          <div class="scenario-desc">Review metrics, find patterns, keep standards improving</div>
+        </div>
+        <div class="scenario-toggle">▼</div>
+      </div>
+      <div class="scenario-body open" id="weekly-review" style="display:block;padding:20px 24px">
+        <div class="checklist">
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Review FRT, FCR, and CSAT numbers for the week — compare to targets</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Identify top 3 recurring complaint types and their root causes</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Review any cases where SLA was missed — identify why and how to prevent it</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Share one positive customer interaction as a team example this week</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Update SOP if any new scenario was encountered this week that isn't covered</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Check RCR — flag any repeat contacts and discuss how the first resolution could have been better</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="checkItem(this)"></div><div class="cl-text">Review any CSAT ratings of 1–2 stars — was it followed up? What was the outcome?</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end tab-standards -->
+
+
+  <!-- ══════════════════════════════════════════
+       TAB 3 — KPI GLOSSARY & TRACKING
+  ══════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-kpi-glossary">
+
+    <div style="margin-bottom:24px">
+      <div style="font-size:18px;font-weight:600;margin-bottom:6px">KPI glossary</div>
+      <div style="font-size:13px;color:var(--ink-3)">What each metric means, how to calculate it, and your target. Use these as your weekly benchmarks.</div>
+    </div>
+
+    <div class="kpi-glossary-grid">
+
+      <div class="kpi-gloss-card kgi-c1">
+        <div class="kgi-top">
+          <div class="kgi-acronym">FRT</div>
+          <div class="kgi-full">First Response Time</div>
+          <div class="kgi-target">≤ 30 min</div>
+          <div class="kgi-bench">Industry avg: 4–6 hrs · Best-in-class: 15–30 min</div>
+        </div>
+        <div class="kgi-bot">
+          <div class="kgi-def">Time between a customer's first message and your first reply. Doesn't require the issue to be solved — just acknowledged. Applies across email, WhatsApp, and call.</div>
+          <div class="kgi-formula">Time of first reply − Time of first message</div>
+        </div>
+      </div>
+
+      <div class="kpi-gloss-card kgi-c2">
+        <div class="kgi-top">
+          <div class="kgi-acronym">CSAT</div>
+          <div class="kgi-full">Customer Satisfaction Score</div>
+          <div class="kgi-target">≥ 80%</div>
+          <div class="kgi-bench">Ecommerce avg: 77% · Best-in-class: 85%+</div>
+        </div>
+        <div class="kgi-bot">
+          <div class="kgi-def">Post-interaction rating: "How satisfied were you?" (1–5). Measures satisfaction with a specific interaction, not overall loyalty. Send after every resolved case.</div>
+          <div class="kgi-formula">(4+5 ratings ÷ total responses) × 100</div>
+        </div>
+      </div>
+
+      <div class="kpi-gloss-card kgi-c3">
+        <div class="kgi-top">
+          <div class="kgi-acronym">FCR</div>
+          <div class="kgi-full">First Contact Resolution</div>
+          <div class="kgi-target">≥ 75%</div>
+          <div class="kgi-bench">Industry avg: 68% · Best-in-class: 80%+</div>
+        </div>
+        <div class="kgi-bot">
+          <div class="kgi-def">% of queries fully resolved in one interaction — no follow-up needed. The clearest indicator of team quality. If the customer has to come back about the same issue, it's not resolved.</div>
+          <div class="kgi-formula">(single-contact resolutions ÷ total contacts) × 100</div>
+        </div>
+      </div>
+
+      <div class="kpi-gloss-card kgi-c4">
+        <div class="kgi-top">
+          <div class="kgi-acronym">NPS</div>
+          <div class="kgi-full">Net Promoter Score</div>
+          <div class="kgi-target">≥ 50</div>
+          <div class="kgi-bench">Ecommerce avg: 41 · Leaders: 55+</div>
+        </div>
+        <div class="kgi-bot">
+          <div class="kgi-def">Measures long-term loyalty, not a single interaction. "How likely are you to recommend Ecofynd?" (0–10). 9–10 = Promoters, 7–8 = Passives, 0–6 = Detractors. Collect monthly.</div>
+          <div class="kgi-formula">% Promoters − % Detractors</div>
+        </div>
+      </div>
+
+      <div class="kpi-gloss-card kgi-c5">
+        <div class="kgi-top">
+          <div class="kgi-acronym">RCR</div>
+          <div class="kgi-full">Repeat Contact Rate</div>
+          <div class="kgi-target">&lt; 5%</div>
+          <div class="kgi-bench">Cases reopened within 7 days of closure</div>
+        </div>
+        <div class="kgi-bot">
+          <div class="kgi-def">% of resolved cases where the customer contacts support again about the same issue within 7 days. High RCR = issues aren't truly getting fixed, or communication wasn't clear enough.</div>
+          <div class="kgi-formula">(repeat contacts ÷ resolved cases) × 100</div>
+        </div>
+      </div>
+
+      <div class="kpi-gloss-card kgi-c6">
+        <div class="kgi-top">
+          <div class="kgi-acronym">SLA</div>
+          <div class="kgi-full">Claim Update SLA</div>
+          <div class="kgi-target">3 hrs</div>
+          <div class="kgi-bench">Applies to Scenarios 03 &amp; 04</div>
+        </div>
+        <div class="kgi-bot">
+          <div class="kgi-def">Within 3 hours of a claim (broken item, refund, complex case), the customer gets a substantive status update — not just an acknowledgement. Approved, dispatched, or actively in review.</div>
+          <div class="kgi-formula">(updates sent ≤3 hrs ÷ total claims) × 100</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tab-divider"></div>
+
+    <div style="margin-bottom:20px">
+      <div style="font-size:18px;font-weight:600;margin-bottom:6px">How to collect each KPI</div>
+      <div style="font-size:13px;color:var(--ink-3)">Practical setup for each metric — with the WhatsApp automation touchpoint to add for each one.</div>
+    </div>
+
+    <div class="callout tip" style="margin-bottom:20px">
+      <div class="callout-icon">✓</div>
+      <div><strong>Start simple:</strong> A shared Google Sheet + Google Form covers all 6 KPIs manually from day one. Once you have 4–6 weeks of data, you'll know which to automate first via WhatsApp.</div>
+    </div>
+
+    <div class="wa-track-grid">
+
+      <div class="wa-track-card">
+        <div class="wat-head">
+          <div class="wat-icon" style="background:var(--brand-light)">⏱</div>
+          <div>
+            <div class="wat-title">Tracking FRT</div>
+            <div class="wat-kpi">First Response Time</div>
+          </div>
+          <span class="wat-tag" style="background:var(--brand-light);color:var(--brand)">FRT</span>
+        </div>
+        <div class="wat-body">
+          <div class="wat-desc">Log the time a customer first messages you and when you first reply. Compare the two each day.</div>
+          <div class="wat-steps">
+            <div class="wat-step"><div class="wat-n" style="background:var(--brand-light);color:var(--brand)">1</div><div>Create a Google Sheet: Channel, Customer name, Message received time, First reply time, FRT (auto-calculated)</div></div>
+            <div class="wat-step"><div class="wat-n" style="background:var(--brand-light);color:var(--brand)">2</div><div>Each agent logs entries at end of shift or in real time</div></div>
+            <div class="wat-step"><div class="wat-n" style="background:var(--brand-light);color:var(--brand)">3</div><div>WhatsApp automation: set an instant auto-reply so customers feel acknowledged while you prepare your real response</div></div>
+          </div>
+          <div class="wat-msg">
+            <div class="wat-msg-lbl">WhatsApp auto-reply to configure</div>
+            "Hi! Thank you for reaching out to Ecofynd. We've received your message and will respond within 30 minutes. 🌿"
+          </div>
+        </div>
+      </div>
+
+      <div class="wa-track-card">
+        <div class="wat-head">
+          <div class="wat-icon" style="background:var(--blue-light)">⭐</div>
+          <div>
+            <div class="wat-title">Tracking CSAT</div>
+            <div class="wat-kpi">Customer Satisfaction Score</div>
+          </div>
+          <span class="wat-tag" style="background:var(--blue-light);color:var(--blue)">CSAT</span>
+        </div>
+        <div class="wat-body">
+          <div class="wat-desc">Send a short rating request after every resolved case. Collect and calculate weekly every Monday.</div>
+          <div class="wat-steps">
+            <div class="wat-step"><div class="wat-n" style="background:var(--blue-light);color:var(--blue)">1</div><div>Create a Google Form: "How satisfied were you with our support today?" (1–5 stars)</div></div>
+            <div class="wat-step"><div class="wat-n" style="background:var(--blue-light);color:var(--blue)">2</div><div>After every case closure, manually send the form link via WhatsApp</div></div>
+            <div class="wat-step"><div class="wat-n" style="background:var(--blue-light);color:var(--blue)">3</div><div>Review responses every Monday. Any 1–2 star rating → follow up personally within 24 hrs</div></div>
+          </div>
+          <div class="wat-msg">
+            <div class="wat-msg-lbl">WhatsApp message after case closure</div>
+            "Hi [Name], glad we could help! 😊 Could you spare 10 seconds to rate your experience? [Google Form link]"
+          </div>
+        </div>
+      </div>
+
+      <div class="wa-track-card">
+        <div class="wat-head">
+          <div class="wat-icon" style="background:var(--amber-light)">✅</div>
+          <div>
+            <div class="wat-title">Tracking FCR</div>
+            <div class="wat-kpi">First Contact Resolution</div>
+          </div>
+          <span class="wat-tag" style="background:var(--amber-light);color:var(--amber)">FCR</span>
+        </div>
+        <div class="wat-body">
+          <div class="wat-desc">Track whether a customer contacts you again within 7 days about the same issue after you closed the case.</div>
+          <div class="wat-steps">
+            <div class="wat-step"><div class="wat-n" style="background:var(--amber-light);color:var(--amber)">1</div><div>Add a column to your Concile log: "Resolved on first contact? Y / N"</div></div>
+            <div class="wat-step"><div class="wat-n" style="background:var(--amber-light);color:var(--amber)">2</div><div>When closing a case, agent marks Y or N based on whether the customer followed up</div></div>
+            <div class="wat-step"><div class="wat-n" style="background:var(--amber-light);color:var(--amber)">3</div><div>WhatsApp tip: before closing, ask "Is there anything else you need?" — catches open threads before they become repeat contacts</div></div>
+          </div>
+          <div class="wat-msg">
+            <div class="wat-msg-lbl">WhatsApp close-out message</div>
+            "Hi [Name], just checking — has everything been sorted to your satisfaction? Let us know before we close this! 🌿"
+          </div>
+        </div>
+      </div>
+
+      <div class="wa-track-card">
+        <div class="wat-head">
+          <div class="wat-icon" style="background:var(--purple-light)">💜</div>
+          <div>
+            <div class="wat-title">Tracking NPS</div>
+            <div class="wat-kpi">Net Promoter Score</div>
+          </div>
+          <span class="wat-tag" style="background:var(--purple-light);color:var(--purple)">NPS</span>
+        </div>
+        <div class="wat-body">
+          <div class="wat-desc">Unlike CSAT, NPS is collected periodically — once a month, or after a customer has placed 3+ orders.</div>
+          <div class="wat-steps">
+            <div class="wat-step"><div class="wat-n" style="background:var(--purple-light);color:var(--purple)">1</div><div>Create a Google Form: "How likely are you to recommend Ecofynd to a friend or family?" (0–10)</div></div>
+            <div class="wat-step"><div class="wat-n" style="background:var(--purple-light);color:var(--purple)">2</div><div>Send to your customer WhatsApp list once a month via broadcast</div></div>
+            <div class="wat-step"><div class="wat-n" style="background:var(--purple-light);color:var(--purple)">3</div><div>For detractors (0–6): follow up personally to understand what went wrong</div></div>
+          </div>
+          <div class="wat-msg">
+            <div class="wat-msg-lbl">Monthly WhatsApp broadcast</div>
+            "Hi [Name], hope you're loving your Ecofynd order! Quick question — how likely are you to recommend us? (0–10): [form link] Takes 10 seconds. 🙏"
+          </div>
+        </div>
+      </div>
+
+      <div class="wa-track-card">
+        <div class="wat-head">
+          <div class="wat-icon" style="background:var(--red-light)">🔁</div>
+          <div>
+            <div class="wat-title">Tracking RCR</div>
+            <div class="wat-kpi">Repeat Contact Rate</div>
+          </div>
+          <span class="wat-tag" style="background:var(--red-light);color:var(--red)">RCR</span>
+        </div>
+        <div class="wat-body">
+          <div class="wat-desc">Identify cases where the same customer contacts again within 7 days about the same issue after closure.</div>
+          <div class="wat-steps">
+            <div class="wat-step"><div class="wat-n" style="background:var(--red-light);color:var(--red)">1</div><div>In Concile, tag any new query referencing a case closed in the past 7 days as "Repeat contact"</div></div>
+            <div class="wat-step"><div class="wat-n" style="background:var(--red-light);color:var(--red)">2</div><div>Weekly: count repeat contacts ÷ total resolved cases × 100</div></div>
+            <div class="wat-step"><div class="wat-n" style="background:var(--red-light);color:var(--red)">3</div><div>WhatsApp automation: send a check-in 3 days after closure to catch dissatisfaction before it becomes a complaint</div></div>
+          </div>
+          <div class="wat-msg">
+            <div class="wat-msg-lbl">3-day post-closure WhatsApp check-in</div>
+            "Hi [Name], just checking that everything was sorted as expected a few days back. Let us know if you need anything at all! 😊"
+          </div>
+        </div>
+      </div>
+
+      <div class="wa-track-card">
+        <div class="wat-head">
+          <div class="wat-icon" style="background:var(--teal-light)">⚡</div>
+          <div>
+            <div class="wat-title">Tracking Claim SLA</div>
+            <div class="wat-kpi">3-hour update commitment</div>
+          </div>
+          <span class="wat-tag" style="background:var(--teal-light);color:var(--teal)">SLA</span>
+        </div>
+        <div class="wat-body">
+          <div class="wat-desc">For Scenarios 03 and 04, track whether a substantive update was sent within 3 hours of the claim being received.</div>
+          <div class="wat-steps">
+            <div class="wat-step"><div class="wat-n" style="background:var(--teal-light);color:var(--teal)">1</div><div>In Concile, log "Claim received time" and "3-hr update sent time" for every Scenario 03/04 case</div></div>
+            <div class="wat-step"><div class="wat-n" style="background:var(--teal-light);color:var(--teal)">2</div><div>Weekly: count updates sent ≤3 hrs ÷ total claims × 100 = SLA compliance %</div></div>
+            <div class="wat-step"><div class="wat-n" style="background:var(--teal-light);color:var(--teal)">3</div><div>WhatsApp tip: set a 2.5-hr phone reminder when any claim is logged — so the team never misses the window</div></div>
+          </div>
+          <div class="wat-msg">
+            <div class="wat-msg-lbl">3-hr update WhatsApp message</div>
+            "Hi [Name], update on your claim for Order #[ID]: [approved / escalated to warehouse / under review]. We're on it and will update you again by [time]."
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- end tab-kpi-glossary -->
+
+
+  <!-- ══════════════════════════════════════════
+       TAB 4 — ESCALATION MATRIX
+  ══════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-escalation">
+
+    <div style="margin-bottom:24px">
+      <div style="font-size:18px;font-weight:600;margin-bottom:6px">Escalation matrix</div>
+      <div style="font-size:13px;color:var(--ink-3)">Use this to determine who to contact and how fast, based on issue type and urgency.</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);overflow-x:auto;">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>Issue type</th>
+            <th>Priority</th>
+            <th>First responder</th>
+            <th>Escalate to</th>
+            <th>Resolution target</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Order not delivered past EDD</td>
+            <td><span class="priority p1">P1</span></td>
+            <td>Support agent</td>
+            <td>Shiprocket case + Logistics team</td>
+            <td>24 hrs</td>
+          </tr>
+          <tr>
+            <td>Broken or missing item</td>
+            <td><span class="priority p1">P1</span></td>
+            <td>Support agent</td>
+            <td>Warehouse team</td>
+            <td>3 hrs for confirmation, 24 hrs for dispatch</td>
+          </tr>
+          <tr>
+            <td>Partial refund dispute</td>
+            <td><span class="priority p1">P1</span></td>
+            <td>Support agent</td>
+            <td>Finance / Warehouse</td>
+            <td>48 hrs</td>
+          </tr>
+          <tr>
+            <td>Full refund request</td>
+            <td><span class="priority p2">P2</span></td>
+            <td>Support agent</td>
+            <td>Finance team</td>
+            <td>5–7 working days (refund), 24 hrs (acknowledgement)</td>
+          </tr>
+          <tr>
+            <td>Wrong product delivered</td>
+            <td><span class="priority p1">P1</span></td>
+            <td>Support agent</td>
+            <td>Warehouse team</td>
+            <td>24 hrs for replacement dispatch</td>
+          </tr>
+          <tr>
+            <td>WISMO query</td>
+            <td><span class="priority p3">P3</span></td>
+            <td>Support agent</td>
+            <td>Shiprocket (if delayed)</td>
+            <td>30 min response, immediate tracking link</td>
+          </tr>
+          <tr>
+            <td>Order cancellation (pre-dispatch)</td>
+            <td><span class="priority p2">P2</span></td>
+            <td>Support agent</td>
+            <td>Warehouse (hold order)</td>
+            <td>Immediate if pre-dispatch</td>
+          </tr>
+          <tr>
+            <td>Cancellation (post-dispatch)</td>
+            <td><span class="priority p2">P2</span></td>
+            <td>Support agent</td>
+            <td>Logistics team (initiate RTO)</td>
+            <td>Refund within 24 hrs of RTO confirmation</td>
+          </tr>
+          <tr>
+            <td>Product quality complaint</td>
+            <td><span class="priority p2">P2</span></td>
+            <td>Support agent</td>
+            <td>Product / Quality team</td>
+            <td>48 hrs for resolution</td>
+          </tr>
+          <tr>
+            <td>Escalated / angry customer</td>
+            <td><span class="priority p1">P1</span></td>
+            <td>Support agent</td>
+            <td>Team lead / Manager</td>
+            <td>Immediate — do not delay</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn" style="margin-top:20px">
+      <div class="callout-icon">!</div>
+      <div><strong>Priority guide:</strong> P1 = customer-facing problem causing immediate harm or frustration — act within minutes. P2 = important but not urgent — resolve within 24 hrs. P3 = informational / routine — within SLA (30 min response).</div>
+    </div>
+
+  </div><!-- end tab-escalation -->
+
+
+  <!-- ══════════════════════════════════════════
+       TAB 4 — SUGGESTIONS
+  ══════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-suggestions">
+
+    <div style="margin-bottom:24px">
+      <div style="font-size:18px;font-weight:600;margin-bottom:6px">Improvement suggestions</div>
+      <div style="font-size:13px;color:var(--ink-3)">Research-backed recommendations to build a world-class ecommerce CS team. Prioritised by impact and ease of implementation.</div>
+    </div>
+
+    <div class="section-label">Implement now — high impact, low effort</div>
+    <div class="suggestions-grid">
+      <div class="sug-card">
+        <div class="sug-icon">📦</div>
+        <div class="sug-title">Proactive order status updates on WhatsApp</div>
+        <div class="sug-text">Send automated WhatsApp messages at key milestones: order confirmed, dispatched, out for delivery, delivered. Studies show this reduces WISMO queries by up to 40% and boosts CSAT significantly.</div>
+        <span class="sug-tag tag-now">Implement now</span>
+      </div>
+      <div class="sug-card">
+        <div class="sug-icon">🎥</div>
+        <div class="sug-title">Encourage unboxing videos from all customers</div>
+        <div class="sug-text">Add a note in every shipment asking customers to record an unboxing video. This dramatically reduces fraudulent claims for missing/broken items and protects both Ecofynd and genuine customers.</div>
+        <span class="sug-tag tag-now">Implement now</span>
+      </div>
+      <div class="sug-card">
+        <div class="sug-icon">📝</div>
+        <div class="sug-title">Post-call WhatsApp summary</div>
+        <div class="sug-text">After every phone call, send a brief WhatsApp summarising what was discussed and what happens next. This reduces repeat contacts, creates accountability, and makes customers feel cared for.</div>
+        <span class="sug-tag tag-now">Implement now</span>
+      </div>
+      <div class="sug-card">
+        <div class="sug-icon">⭐</div>
+        <div class="sug-title">Standardise CSAT feedback collection</div>
+        <div class="sug-text">Send a 1-question CSAT rating link after every case closure. Track weekly. Aim for 80%+ score. Use negative responses as immediate coaching opportunities — don't wait for a monthly review.</div>
+        <span class="sug-tag tag-now">Implement now</span>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:24px">Coming soon — build as the team grows</div>
+    <div class="suggestions-grid">
+      <div class="sug-card">
+        <div class="sug-icon">🗂</div>
+        <div class="sug-title">Build a FAQ / canned responses library</div>
+        <div class="sug-text">Create a shared library of 20–30 pre-approved responses for the most common queries. Agents personalise and send rather than writing from scratch. Cuts response time by 50% and ensures consistency.</div>
+        <span class="sug-tag tag-soon">Soon</span>
+      </div>
+      <div class="sug-card">
+        <div class="sug-icon">📊</div>
+        <div class="sug-title">Weekly complaint trend report</div>
+        <div class="sug-text">Log every complaint type in a shared sheet. Review top 5 issues weekly. Feed back to product, warehouse, and logistics. This turns support data into improvements that reduce future complaints at source.</div>
+        <span class="sug-tag tag-soon">Soon</span>
+      </div>
+      <div class="sug-card">
+        <div class="sug-icon">🔗</div>
+        <div class="sug-title">Unified support inbox (omnichannel)</div>
+        <div class="sug-text">60% of customers expect seamless transitions between email, WhatsApp, and calls. A tool like Freshdesk, Intercom, or Gorgias merges all channels into one view so no query gets missed or duplicated.</div>
+        <span class="sug-tag tag-soon">Soon</span>
+      </div>
+      <div class="sug-card">
+        <div class="sug-icon">🛡</div>
+        <div class="sug-title">Define a clear refund & returns policy page</div>
+        <div class="sug-text">A publicly visible, simple returns policy reduces anxiety at purchase and cuts policy-related queries. Research shows a 30-day return window increases conversion rates and reduces dispute escalations.</div>
+        <span class="sug-tag tag-soon">Soon</span>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:24px">Future roadmap — scale when ready</div>
+    <div class="suggestions-grid">
+      <div class="sug-card">
+        <div class="sug-icon">🤖</div>
+        <div class="sug-title">WhatsApp chatbot for WISMO and FAQs</div>
+        <div class="sug-text">A basic WhatsApp bot can handle 35–50% of queries (order status, return policy, payment questions) without agent involvement. Frees the team to focus on complex, high-empathy cases.</div>
+        <span class="sug-tag tag-later">Future</span>
+      </div>
+      <div class="sug-card">
+        <div class="sug-icon">🧠</div>
+        <div class="sug-title">Customer history visibility for agents</div>
+        <div class="sug-text">When a customer contacts support, the agent should immediately see their full order history, past complaints, and resolution records. This eliminates asking customers to repeat themselves and speeds resolution.</div>
+        <span class="sug-tag tag-later">Future</span>
+      </div>
+    </div>
+
+  </div><!-- end tab-suggestions -->
+
+</main>
+
+<footer class="footer">
+  <span>Ecofynd Customer Success — Internal SOP Document</span>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="version-badge">v2.5</span>
+    <span>Updated April 2026</span>
+  </div>
+</footer>
+
+<script>
+  function toggleScenario(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+  function checkItem(box) {
+    box.classList.toggle('checked');
+    box.closest('.cl-item').classList.toggle('done');
+  }
+  function switchTab(tabId, el) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    el.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
